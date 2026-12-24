@@ -1,0 +1,15 @@
+# PlatformIO build output / editor state
+.pio/
+.vscode/
+__pycache__/
+
+# KiCad local files (not part of the design)
+*.kicad_prl
+*.lck
+.history/
+fp-info-cache
+*-backups/
+
+# OS junk
+.DS_Store
+Thumbs.db

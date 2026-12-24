@@ -1,8 +1,8 @@
 # LinkyTree
 
-A Christmas-tree PCB with **7 addressable RGB LEDs** driven by an **ESP32-C3 SuperMini**. The board runs its own Wi-Fi access point and serves the control page itself !!! no router, app or internet needed.
+A Christmas-tree PCB with **7 addressable RGB LEDs** driven by an **ESP32-C3 SuperMini**. The board runs its own Wi-Fi access point and serves the control page itself — no router, app or internet needed.
 
-I personally made it cuz it could combine day 6 and 7
+I personally made it cuz it could combine day 6 and 7.
 ![3D image front](./Resources/3D_FRONT.png)
 
 ## HARDWARE
@@ -35,7 +35,7 @@ back:![back3dimage](./Resources/3D_BACK.png)
 - 12$ for pcb with 7 0805 capacitors pre-soldered ( jlcpcb ) + 5$ for esp32c3 supermini module and e-leds cost
 => Net cost ~= 18-20$
 
-*Both bom.csv ( for item list ) and bom_withprice.csv ( component list ) are attached too , while for pcb cost , the image below is proof*
+*Both [bom.csv](./PCB/production/bom.csv) (item list) and [bom_withprice.csv](./PCB/production/bom_withprice.csv) (prices and sources) are attached too, while for the PCB cost, the image below is proof.*
 
 ![pcbcost image](./Resources/PCB+7%20pre-soldered%20small%20capacitor%20cost.png)
 
@@ -48,18 +48,21 @@ back:![back3dimage](./Resources/3D_BACK.png)
 | **Web UI** | join Wi-Fi `LinkyTree` / `linkytree`, open <http://192.168.4.1/> |
 | **Power** | 5 V USB |
 
+![LinkyTree web interface](./Resources/UI.png)
+
 ## Flash
 
 Requires PlatformIO (VS Code extension or CLI). The first build downloads the Espressif toolchain.
 
 ```powershell
+cd Firmware+Build
 pio run                  # build firmware + embed web/index.html
 pio run -t upload        # flash over USB-C
 pio device monitor       # serial log, 115200 baud
 ```
 
 - Upload fails? Hold **BOOT**, tap **RESET**, release **BOOT**, retry; tap **RESET** when done. Use `--upload-port COM5` if auto-detect picks the wrong port, and close the serial monitor first.
-- The UI is `web/index.html`; `scripts/embed_web.py` embeds it into `src/web_ui.h` (PROGMEM) before every build. There is no filesystem upload step.
+- The UI is `Firmware+Build/web/index.html`; `Firmware+Build/scripts/embed_web.py` embeds it into `Firmware+Build/src/web_ui.h` (PROGMEM) before every build. There is no filesystem upload step.
 
 ## Use
 
@@ -70,7 +73,7 @@ pio device monitor       # serial log, 115200 baud
 
 ## Configuration
 
-Set in the top of [`src/main.cpp`](src/main.cpp) and rebuild, or override in `platformio.ini` → `build_flags` (e.g. `-DLINKYTREE_ENABLE_CAPTIVE_PORTAL=0`).
+Set in the top of [`Firmware+Build/src/main.cpp`](Firmware+Build/src/main.cpp) and rebuild, or override in `Firmware+Build/platformio.ini` → `build_flags` (e.g. `-DLINKYTREE_ENABLE_CAPTIVE_PORTAL=0`).
 
 | Define | Default | Notes |
 | --- | --- | --- |
@@ -80,9 +83,9 @@ Set in the top of [`src/main.cpp`](src/main.cpp) and rebuild, or override in `pl
 | `LINKYTREE_DEFAULT_BRIGHTNESS` / `_COLOR` / `_ALL_ON` | `60` / `0xFFA03CUL` / `1` | used only on a blank NVS |
 | `LINKYTREE_ENABLE_CAPTIVE_PORTAL` | `1` | `0` = no DNS redirect / auto-popup |
 
-Also at the top of `src/main.cpp`: `LINKYTREE_AP_CHANNEL` (`1`), `LINKYTREE_AP_MAX_CLIENTS` (`4`), `LINKYTREE_LED_PIN` (`0`).
+Also at the top of `Firmware+Build/src/main.cpp`: `LINKYTREE_AP_CHANNEL` (`1`), `LINKYTREE_AP_MAX_CLIENTS` (`4`), `LINKYTREE_LED_PIN` (`0`).
 
-- If red and green are swapped on your LEDs, change `NEO_GRB` to `NEO_RGB` in `src/main.cpp` and rebuild.
+- If red and green are swapped on your LEDs, change `NEO_GRB` to `NEO_RGB` in `Firmware+Build/src/main.cpp` and rebuild.
 - Data is 3.3 V logic into 5 V LEDs: keep the data path short; add a 74AHCT1G125 buffer on a future board if it flickers.
 - Reset saved state: `pio run -t erase`, then `pio run -t upload`.
 
@@ -117,12 +120,16 @@ curl -s -X PATCH http://192.168.4.1/api/state -H 'Content-Type: application/json
 ## Files
 
 ```text
-web/index.html        self-contained UI (inline CSS/JS + SVG board)
-src/main.cpp          SoftAP, DNS/mDNS, HTTP API, NVS, LED driver
-src/web_ui.h          generated from web/index.html , do not edit
-scripts/embed_web.py  pre-build embed hook
-optional/firebase/    original Wi-Fi + Firebase starter, not built
-docs/AUDIT.md         internal hardware/firmware audit notes
+Firmware+Build/          PlatformIO firmware project
+  src/main.cpp           SoftAP, DNS/mDNS, HTTP API, NVS, LED driver
+  web/index.html         self-contained UI (inline CSS/JS + SVG board)
+  src/web_ui.h           generated from web/index.html — do not edit
+  scripts/embed_web.py   pre-build embed hook
+  platformio.ini         build configuration (env c3supermini)
+PCB/                     KiCad project + fabrication outputs
+  linkytree.kicad_pro / .kicad_sch / .kicad_pcb
+  production/            gerbers.zip, BOMs, positions, netlist
+Resources/               schematic, PCB and 3D renders
 ```
 
 ## Troubleshooting & notes
