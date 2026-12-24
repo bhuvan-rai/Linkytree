@@ -2,7 +2,8 @@
 
 A Christmas-tree PCB with **7 addressable RGB LEDs** driven by an **ESP32-C3 SuperMini**. The board runs its own Wi-Fi access point and serves the control page itself !!
 
-I personally made it cuz it could combine day 6 and 7 of Hack Club's [Advent](https://advent.hackclub.com)!
+Made it for day 10 of [Advent](https://advent.hackclub.com) cuz it could combine day 6 and 7 of Hack Club's [Advent Program](https://advent.hackclub.com)!
+
 ![3D image front](./Resources/3D_FRONT.png)
 
 ## HARDWARE
