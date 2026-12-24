@@ -34,7 +34,7 @@ back:![back3dimage](./Resources/3D_BACK.png)
 
 *Estimated Cost*:
 - 12$ for pcb with 7 0805 capacitors pre-soldered ( jlcpcb ) + 5$ for esp32c3 supermini module and e-leds cost
-=> Net cost ~= 18-20$
+=> Net cost ~= 17-18$
 
 *Both [bom.csv](./PCB/production/bom.csv) (item list) and [bom_withprice.csv](./PCB/production/bom_withprice.csv) (prices and sources) are attached too, while for the PCB cost, the image below is proof.*
 
