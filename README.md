@@ -1,6 +1,6 @@
 # LinkyTree
 
-A Christmas-tree PCB with **7 addressable RGB LEDs** driven by an **ESP32-C3 SuperMini**. The board runs its own Wi-Fi access point and serves the control page itself — no router, app or internet needed.
+A Christmas-tree PCB with **7 addressable RGB LEDs** driven by an **ESP32-C3 SuperMini**. The board runs its own Wi-Fi access point and serves the control page itself !!
 
 I personally made it cuz it could combine day 6 and 7.
 ![3D image front](./Resources/3D_FRONT.png)
