@@ -1,0 +1,6 @@
+Designator,Footprint,Quantity,Value,LCSC Part #,Price (USD),Source,,,,,
+C1,CP_Radial_D5.0mm_P2.00mm,1,100uf,,$0.016,"Robu.in (100uF 16V Radial Electrolytic, 5mm pitch)",,,,,
+"C2, C3, C4, C5, C6, C7, C8",805,7,0.1uf,,$0.016 ea ($0.11),Robu.in (Yageo/Multicomp 0.1uF 0805 MLCC),,,,,
+"D1, D2, D3, D4, D5, D6, D7",SK6812MINI-E_fixed,7,SK6812MINI-E,,$0.12 ea ($0.81),LCSC India (Part #C5149201 - OPSCO SK6812MINI-E bare SMD),,,,,
+R1,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1,470ohm,,$0.015,Robu.in (Yageo 470 Ohm Axial Resistor),,,,,
+SUPERMINI,MODULE_ESP32-C3_SUPERMINI_TH,1,ESP32-C3_SUPERMINI_TH,ESP32-C3 SuperMini_TH,$4.00,Robu.in (ESP32-C3 SuperMini Dev Board),,,,,
