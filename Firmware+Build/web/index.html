@@ -3,251 +3,528 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f3a27">
+<meta name="theme-color" content="#fbfbfb">
 <title>LinkyTree</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314482f' d='M16 3 27 16h-5l5 7h-4l5 6H4l5-6H5l5-7H5z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23fbfbfb'/%3E%3Cpath fill='%23504b49' d='M7 1h2v1h1v2h1v2h1v2h1v2h1v2H2V10h1V8h1V6h1V4h1V2h1z'/%3E%3Cpath fill='%2397db91' d='M7 3h2v1h1v2h1v2h1v2H4V8h1V6h1V4h1z'/%3E%3Cpath fill='%23dbd991' d='M7 1h2v2H7z'/%3E%3Cpath fill='%23dbaf91' d='M6 12h4v3H6z'/%3E%3C/svg%3E">
 <style>
-:root{
-  --pine:#14482f;
-  --pine-dark:#0f3a27;
-  --gold:#d8b35a;
-  --ink:#12271d;
-  --muted:#456356;
-  --paper:rgba(255,255,255,.88);
-  --line:rgba(20,72,47,.14);
-  --danger:#9a2c1c;
-  --focus:#0f3a27;
+
+@font-face{
+  font-family:"augiepixel";
+  src:url(data:font/ttf;base64,AAEAAAALAIAAAwAwR1NVQjF3NFYAADcIAAABFk9TLzJHzOSIAAABOAAAAGBjbWFwRvdHBAAAAvAAAAC0Z2x5ZjEXrC0AAARUAAAviGhlYWQuh3C0AAAAvAAAADZoaGVhBbYCfQAAAPQAAAAkaG10eJiUADIAAAGYAAABWGxvY2H8JPEDAAADpAAAAK5tYXhwAFoAkAAAARgAAAAgbmFtZW+O5Y4AADPcAAABxXBvc3TEQQgfAAA1pAAAAWQAAQAAAAEAAIFcshJfDzz1AAMD6AAAAADmWhciAAAAAOZaFyIAAP7UArwCvAAAAAMAAgAAAAAAAAABAAACqP7oAFADDAAAADICvAABAAAAAAAAAAAAAAAAAAAAVgABAAAAVgCOAAMAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAMBxgGQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAQAAAAAAAAAAAAAAAD8/Pz8AQAAgIB0CqP7oAFACqAEYAAAAAAAAAAABkAKoAAAAIAABAfQAMgDwAAACbAAAAeAAAAH0AAABuAAAAggAAAHMAAABzAAAAhwAAAEYAAABpAAAAaQAAADwAAAClAAAAbgAAAHgAAAB4AAAAjAAAAGQAAABpAAAAZAAAAGkAAACMAAAAoAAAAG4AAABzAAAAggAAAKoAAABpAAAAbgAAAGkAAAB4AAAAbgAAAHgAAACRAAAAPAAAAGkAAABuAAAASwAAAJsAAABuAAAAbgAAAHMAAACCAAAAZAAAAGQAAABpAAAAbgAAAIwAAACgAAAAeAAAAHMAAAB4AAAAeAAAAHMAAABuAAAAfQAAAGkAAABuAAAAbgAAAG4AAABpAAAANwAAAEEAAAA8AAAAWgAAADcAAABuAAAANwAAAEEAAABzAAAARgAAAFAAAACMAAAAjAAAAJEAAADDAAAAbgAAAGkAAACMAAAAhwAAAJYAAABpAAAAcwAAALQAAAAAAACAAAAAwAAABQAAwABAAAAFAAEAKAAAAAWABAAAwAGACkALwA5ADwAQABaAF0AeiAZIB3//wAAACAAKwAwADoAPgBBAFsAYSAYIBz//wAAAAAABQAAAAD/wQAA/6EAAAAAAAEAFgAoAAAALgAyAAAANAAAADYAOAAAAAEAQQBEAFUAUgBMAEoAQwBIAEkASwBAAEcAPwBOAEUARgBQAFEAQgBNAFMATwBUAEMAQwBEAEQAAAAVABUAawCnAPMBOAGKAdYCLAJ2Aq4DAANIA2kDwgP8BEQEkATkBR4FagWiBdgGMQaHBtMHLQd5B9kIGghgCJsI4QkpCY0J1woNCl0KnwrLCyALWguWC9YMJAxUDJwM0A0JDVsNvg4TDmgOtw8CD2QPrg/tEDEQhRDJERgRbhGKEa4R5hIwEkwSixK9EvcTFxNEE34T5xQjFKIVORWAFcQWFRZlFt8XFhdTF8QAAAACADIAAAHCArwAAwAHAAATIREhNxEhETIBkP5wRgEEArz9RDwCRP28AAACAAAAAAIcAXwAPwBLAAATFSMVIxUjFSMVIxUjFSMVMxUzFTMVMxUzNTM1MzUzNTMVMxUzFTMVMzUzNTM1IzUjNSM1IzUjNSM1IzUjNSM1BzMVIxUjFSM1MzUzyCgoFCgUFBQUFBQotCgUFBQUFBQ8FBQUFBQUFBQUUBQoKBQoUCg8AXwUFBQUFBQojBQUFBQUFBQUFBQUFBQUUCgoFDwUFBQUFIwUPBQ8FAAAAgAAAAABkAHgAC0AMQAAExUjFSMVIxUjFSMVIxUzFTMVMxUzNTM1MzUzNTM1MzUjNSM1IzUjNSM1IzUjNQMzFSN4FBQUFBQUFBQU3CgUFBQUFBQUFGQUFBRQUAHgFBQ8KFBQeBQUFBQUFBQoeBQUFBR4FBT+1CgAAQAAAAABpAGQAEMAABMVIxUjFSMVIxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUjNSM1IxUjFSM1IzUjNTM1MzUzNTMVMzUzNTM1IzUjNSM1oCgoFBQUFBQUFCg8oCgUFBQUFFAUUCgUFBQoFGQUFBQUPAGQFBQUFBQooBQUFBQUFBQUFDwUFBQUFBQUFBQUFBQUPBQUFAACAAAAAAFoAhwALwA5AAATFSMVIxUzFSMVIxUjFSMVIxUjFSMVMxUzFTMVMxUzNTM1MzUzNTM1MxEjNSM1IzUDMxUjFSM1IzUz8BQUFDw8FBQUFBQUFBQUoCgUFBQUFBQUjDwoFBQUAhwUFFAoFBQUFBQUjCgoFBQUFBQUFAF8FBQU/sA8FBQoAAACAAAAAAG4AfQAPwBHAAATFSMVIxUjFSMVIxUjFSMVIxUzFTMVMxUzFTMVMxUzFTM1MzUzNSM1IzUjNSM1MxUzNTM1MzUzNSM1IzUjNSM1BzMVIzUjNTO0KBQUFBQUFBQUFBQUFBQUeBQUFBQ8FCigFBQUFBQUFHg8FFAoAfQUFBQUFBQoZGQUFBQUFBQUFBQ8FBQUFBQUFDygFBQUFIw8FBQAAAEAAAAAAXwCCABDAAATFSMVIxUjFSMVIxUjFSMVMxUzFTMVMzUzNTM1MzUzNTM1IzUjNSM1IzUzNTM1MxUzFTMVMxUzNTM1MzUjNSM1IzUjNaAoFBQUFBQUFBQUPBQUUBQUFBQ8FBQUFBQUFDwUFBQUFDwCCBQUFBQoKFCgUBQUFBQ8FBQ8FBQUKCgoFBQUFBQUZBQUFBQAAgAA/vwBfAGkAEMASwAAExUjFSMVIxUjFSMVIxUzFTMVMxUzNTMVIxUjFSM1IxUjFSMVMxUzFTMVMzUzNTM1MzUzNTM1MxEjNSM1IzUjNSM1IzUHMxUjFSM1M6AoFCgUFBQUFBSMKBQUPDwUFBQUFIwoFBQUFBQUFBQUKBRQFBQUFAGkFBQUFBQoyBQUFBQ8UBQUFBQ8FBQUFBQUFBRkAVQoFBQUFBSgPChQAAEAAAAAAcwCCABBAAATFSMVIxUzFTMVMxUzFTMVMzUzNTM1MzUzNTM1MxUzFTMVMxUzNTM1MzUjNSM1IzUjNSM1IxUjFSM1IzUjNSM1IzUoFBQUFBQUFDwUFBQUFCgUFBQ8FBQUFBQUFIwUFBQUFBQCCBQUZFA8yBQUFBRQPBQUKFAUFBQUjCgUFBQUFBQoPDwUFAACAAAAAADIAkQAFwAtAAATFSMVIxUjFTMVMxUzNTM1MzUzNSM1IzUHFSMVIxEzFTMVMzUzNTM1IzUjNSM1PBQUFBQUUBQUFBQUPBQUFBRQFBQUFBQCRBQUFDwUFBQUFDwUFPAUFP78FBQUFDzIFBQAAgAA/zgBVAIwABMARwAAExUjFSMVMxUzFTM1MzUzNSM1IzUXFSMVIxUzFTMVIxUjNSM1IzUjFSMVIxUzFTMVMxUzFTMVMzUzNTM1MzUzNSM1IzUjNSM1UBQUFBQ8FBQUFDwUFBQUFBQUFFAUFBQUFBQUoBQUFBQUFBQUAjAUFGQUFBQUZBQU8BQUUGR4KDwUFBQUPDwUFBQUFBQUPPBQKBQUAAABAAAAAAFUAhwAPwAAExUjFSMVMxUzFTMVMzUzNTM1MxUzFTMVMzUzNTM1IzUjNSM1MzUzNTM1MzUjNSM1IxUjFSMVIxUjFSM1IzUjNSgUFBQUFDwUFBQUFDwUFBQUFBQUFBQUFDwUFBQUFBQUAhwUFPDcFBQUFDwoFBQUFGQUFCgUFCg8FBQUFBQUFLQUFAABAAAAAACgAmwAFwAAExUjFSMVMxEzFTMVMzUzNTMRIzUjNSM1KBQUFBQUPBQUFBQUAmwUFGT+SBQUFBQB4DwUFAABAAAAAAJEAaQATwAAARUjFSMVIzUjNSMVIxUjFSMVIxUjFSMVMxUzFTM1MzUzNSM1MzUzNTM1MxUzFTMVMzUzNTM1MzUzNTMVIxUzFTMVMzUzNTM1MxEjNSM1IzUBfCgUFBSMKBQUFBQUFBRQFBQUFBQUFBQUPBQUFBQoFBQUPBQUFBQUFAGkFBQUFBQUFBQUKCi0FBQUFDw8KBQUPBQUFBQUFBSMUBQUFBQUASwUFBQAAQAAAAABaAGQADEAABMVIxUjFSMVIxUjFTMVMxUzFTM1MzUzNSM1MzUzNTMVMxUzFTM1MzUzNSM1IzUjNSM1eCgUFBQUFBQUPBQUFBQUKBQUPBQUFBQUFAGQFBQUKCiMUBQUFBR4KCgUoBQUFBTcFBQUFAACAAAAAAGQAZAALQA9AAATFSMVIxUjFSMVIxUzFTMVMxUzFTMVMzUzNTM1MzUzNTM1MzUzNSM1IzUjNSM1BzMVMxUjFSMVIxUjNSM1M3goFBQUFBQUFBQoeBQUKBQUFBQUFBQoeDwUFBQUKBQoAZAUFBQUFMgUFBQUFBQUFBQUFCiMKBQUFIwUFCgUFBRQAAACAAD/OAGQAbgANQBBAAATFSMVIxUjFSMRIxUjFSMVMxUzFTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNSM1IzUjNSM1IzUHMxUzFTMVIxUjFSOMFBQUFBQUFBQUPBQUFBRkFBQUFBQUFBQUKBRQFBQUFBQUAbgUFBQU/vxkPGQUFBQUPDxQFBQUFBQoeDwUFBQUjBQoFBQUAAIAAP90AeABpAA/AEkAABMVIxUjFSMVIxUzFTMVMxUzFTMVMxUzNTMVMxUzFTMVMxUzFTMVMzUzNTM1IzUjNSM1IzUjNSM1IzUjNSM1IzUHMxUzFSMVIzUzZCgUFBQUFBQUFBRQFBQUFBQUKFAUFBQUFCgUFBQUFChQFCgUPBQBpBQUFCigFBQUFBQUFBQ8FCgUFBQUFDwUFBRQyCgUFBQUjBQoFDwAAAEAAAAAAUABpAAxAAATFSMVIxUjFSMVIxUjFTMVMxUzFTMVMzUzNTM1IzUjNTM1MzUzFTM1MzUzNSM1IzUjNXgUFBQUFBQUFBQUPBQUFBQUFBRQFBQUFBQBpBQUFBQUPIw8FBQUFBRQPCgoFBQUFDwUFBQAAQAAAAABVAH0AEMAABMVIxUjFSMVIxUzFTMVMxUzFTMVIxUjNSMVIxUjFTMVMxUzFTM1MzUzNTM1MzUzNTM1IzUjNSM1IzUzNTM1MzUjNSM1UBQUFBQUFBQoUBQUUBQUFBQUeCgUFBQUFBQUFHg8FBQUFAH0FBQUKHgUFBQUKBQUFBQ8FBQUFBQUKBQoeBQUFBQUFDwUFAABAAAAAAFAAhwALwAAExUjFSMVMxUjFSMVIxUzFTMVMxUzFTMVMzUzNTM1MzUzNTM1IzUjNSM1IzUjNSM1eBQUFDwUFBQUPBQUPBQUKBQUFBQoFBQUAhwUFFA8FBQ8FBS0FBQUFMgUFDwUFFAoFBQAAQAAAAABVAF8AC0AABMVIxUjFTMVMxUzFTMVMzUzNTM1MzUzNTM1IzUjNSMVIxUjFSMVIzUjNSM1IzUoFBQUFBQUoBQUFBQUFBQ8FBQUFBQUFAF8FBS0UCgUFBQUFBQU3BQUFBSgFDyMFBQAAQAAAAAB4AF8AE8AAAEVIxUjFSMVIxUjFSMVIxUjFSM1IzUjNSM1IzUjNSMVIxUjFTMVMxUzFTMVMxUzFTMVMxUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUjNSM1AXwUFBQUFBQUFBQUFBQUFDwUFBQUFBQUFBQUZBQUFBQUFBQUFBQUFBQBfBQUFBQoFCgUFCgoKCgUFBQUUCgoKCgUFBQUFBQoFBQUFCgUKBQ8FBQAAAEAAAAAAjABkABNAAATFSMVIxUjFSMVIxUzFTMVMxUzNTM1MzUzNTMVMzUzNTM1MzUjNSM1IzUjFSMVIxUzFSM1IzUjNSMVIxUjFSMVIxUjNTM1MzUzNSM1IzVkFBQUFBQUFBSgFBQUFMgUFBQUFBQ8FBQUPBQUUBQUFBQUFBQUFBQBkBQUFDw8oBQUFBQUFBQUFBQotCgUFBQUZDwUFBQUFBQoFBRQKFAUFAABAAAAAAFoAXwAQwAAExUjFSMVMxUzFTMVIxUjFSMVIxUzFTMVMzUzNTMVMxUzNTM1MzUjNSM1MzUzNTM1MzUjNSM1IxUjFSMVIzUjNSM1IzVQFBQUFBQoFBQUFBRQKCgUPBQUFBQUFBQUFBQ8FBQUFBQUAXwUFDwoKCgUFBQ8FBQUFBQUFBRQFDwUFBRQFBQUFCgUFBQUAAEAAP90AXwBfABRAAATFSMVIxUzFTMVMxUzFTMVIxUjFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNSM1IzUjFSMVIxUjFSM1IzUjNSM1PBQUFBQUFBQUFBQUFBQUFDwUFBQUFBQUFBQUFBQUFBQUPBQUFBQUFBQBfBQUPBQoFDwUKBQUKBRQFBQUFBQUKBQoFCgUFDwUKFAUFBQUKBQoFBQUAAEAAAAAAbgBpABDAAATFSMVIxUzFTMVMxUzFSMVIxUjFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUjNSM1IxUjNTM1MzUzNTM1MzUzNSM1IzUjNVAUFBQUPBQUKBQUFBQUFBTcUDwUFBQUZBQUFBQUFBQUFKABpBQUPBQUFBQoFBQUFBQ8FBQUFBQUPBQUFBQUFCgUFDwUFBQAAgAAAAACWAGkAEUAVQAAExUjFSMVIxUjFSMVIxUzFTMVMxUzFTMVMxUzNTM1MzUzNTM1MzUzFTMVMxUzNTM1MzUjNSM1IzUjNSM1IzUjNSM1IzUjNQczFSMVIxUjFSM1IzUzNTOMKBQUFBQUFBQUFChQPFAUFBQUFBQUUBQUFBQUFBQUFBQUFNygFBQUeBQUFAGkFBQUFBRQeBQUFBQUFBQUFBQUFCgUFBQUPCgUKBQoFBQoFBSMPBQUFBQUPAAAAgAAAAABVAIIAC0ANQAAExUjFSMVIxEzFTMVMxUzFTMVMzUzNTM1MzUzNTM1IzUjNSM1IzUjNSM1IzUjNRMzFTMVIxUjPBQUFBQUFBQ8ZBQUFBQUFBQUFBRQFBQUKBQUKAIIFBRQ/tQUFBQUFBQUFCg8eBQUFBQUZBQU/ugUFCgAAAEAAAAAAWgBaAA9AAATFSMVIxUjFSMVIxUjFTMVMxUzFTMVMxUzFTM1MzUzNTM1IzUjNSMVIzUjNTM1MzUzFTM1MzUzNSM1IzUjNaAoKBQUFBQUFBQUFFB4FBQUFBQ8KDwUFChQFBQUFBQBaBQUFBQoFGQUFBQUFBQUFBQ8FBQUFBQUFBQUFDwUFBQAAgAAAAABVAHgACkALwAAExUjFSMVIxUjFSMVIxUjFTMVMxUzFTMVMzUzNTM1MzUzESM1IzUjNSM1AzMVIzUzyBQUKDwUFBQUFBQUtBQUFBQUFBQUZCg8FAHgFBRkFBQUFLQUFBQUFBQUFAEYPBQUFP7oPCgAAAIAAAAAAZAB9AA3ADsAABMVIxUjFSMVIxUjFTMVMxUzFTMVMxUzFTM1MzUzNSM1IzUjNSM1MzUzNTM1MzUzNSM1IzUjNSM1BzMVI2QUFBQUFBQUFBQUKKAUFBQUeBSgFBQUFBQUFBSgZGQB9BQUFBQo8CgUFBQUFBQUPBQUFCgUFBQUjBQUFBSMFAAAAQAAAAABaAIwAD8AABMVIxUjFSMVIxUjFSMVIxUjFTMVMxUzNTM1MzUzNTM1MzUjNSM1IzUzNTM1MzUzFTMVMzUzNTM1IzUjNSM1IzWgFBQUFBQUFBQUFDwUFIwUFBQUeBQUFBQUPBQUFBQoFAIwFBQUKBQ8KGTIFBQUFGQUFDwUFBQoKBQUFBQUUBQUFBQAAgAA/tQBkAFUAEsAWQAAExUjFSMVIxUjFSMVIxUjFTMVMxUzFTMVMxUzFSMVIzUjNSM1IxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUzNTM1MxEjNSM1IzUjNQczFSMVIxUjNSM1MzUzoCgUFBQUFBQUFBQUKIwUUBQUPBQUFBQUFDxkFBQUFBQUFBQUKBRkKBQUFBQUFAFUFBQUFBQUFHgUFBQUFDw8FBQUFBQ8KBQUFBQUFBQUFBQoAZAUFBQUjCgUFBQUFAABAAAAAAH0AbgAQQAAExUjFSMVMxUzFTMVMzUzNTM1MzUzNTM1MzUzFTMVMxUzFTMVMzUzNTM1IzUjNSM1IzUjNSM1IxUjFSM1IzUjNSM1KBQUFBQUPBQUFBQUFFAUFBQUPBQUFBQUFBQUtBQUFBQUAbgUFHjwFBQUFCgUKBQUFBRkFBQUFIwoFBQUFBQUFChQFBQAAgAAAAAAoAIwABcAKwAAExUjFSMVMxUzFTMVMzUzNTM1IzUjNSM1BxUjFSMVMxUzFTM1MzUzNSM1IzUoFBQUFBQ8FBQUFBQ8FBQUFDwUFBQUAjAUFFAUFBQUFFAUFBTwFBTwFBQUFPAUFAAAAgAA/xABVAH0ABUARQAAExUjFSMVMxUzFTMVMzUzNTM1IzUjNRUVIxUjFSMVIxUjNSM1IxUjFSMVMxUzFTMVMxUzNTM1MzUzNTM1MzUzNTMRIzUjNaAUFBQUFDwUFBQUFBQUFBQUUBQUFBQUKGQUFBQUFBQUFBQB9BQUPBQUFBQUUBQU8BQU8CgUFBQUFDwoFBQUFBQUFBQoFAEsFBQAAAEAAAAAAWgBuAA5AAATFSMVIxUzFTMVMxUzNTM1MzUzFTMVMxUzFTM1MzUzNSM1IzUjNTM1MzUjNSM1IxUjFSMVIzUjNSM1KBQUFBQUPBQUFBQUFFAUFBQUFBQUFBRQKBQUFBQBuBQUtKAUFBQUKCgUFBQUFDwUKCgUPBQUFBQUjBQUAAEAAAAAANwCWAAjAAATFSMVIxUjFSMVIxUjFTMVMxUzNTM1MzUzNTM1MzUzNSM1IzV4FBQUFBQUFBQ8FBQUFBQUFBQCWBQUFHhkoHgUFBQUUKBQjDwUFAABAAAAAAIcAaQASwAAARUjFSMVIxUjNSM1IxUjFSMVIxUjFTMVMxUzNTM1MzUzFTMVMxUzNTM1MzUzNTM1MxUzFTMVMxUzFTM1MzUzNSM1IzUjNSM1IzUjNQFAKBQUFBR4FBQUFBQUPBQUFBQUPBQUFBQUFBQUFDwUFBQUFBQUFAGkFBQUKBQUFBQUKNwUFBQUjBQUFBQUKBQoKDw8FBQUFHg8KCgUFBQAAAEAAAAAAWgBkAAxAAATFSMVIxUjFSMVIxUzFTMVMzUzNTM1MzUzFTMVMxUzFTM1MzUzNSM1IzUjNSM1IzUjNXgoFBQUFBQUPBQUFCgUFBQ8FBQUFBQUFBQBkBQUFCgU8BQUFBS0FBR4FBQUFKAoFBQUFBQAAgAAAAABaAGQACsAMQAAExUjFSMVIxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUzNSM1IzUjNSM1IzUHMxUjNTOMPBQUFBQUFBQUUDw8FBQUFBQUFBQoUDxQFAGQFBQUFCi0FBQUFBQUFBQUFMgUFBQUFKBQPAAAAgAA/2ABfAGQAC8ANQAAExUjFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNSM1IzUjNSM1BzMVIxUjZBQUFBQUFBQ8FBQUPCgUFBQUFBQUFChQKDwUKAGQFBQ8oKBkFBQUFDxQFBQUFBQUFKAUFBQUoCgUAAACAAD/nAG4AZAAOQBDAAATFSMVIxUjFSMVIxUzFTMVMxUzFTM1MzUzFTMVMxUzFTMVMxUzNTM1MzUjNSM1IzUjNSM1IzUjNSM1BzMVIxUjNTM1M3gUKBQUFBQUFBRkFCgUFBQUFDwUFBQUFBQUFBQoUCgUPBQUAZAUFBQUKIwoFBQUFBQ8FCgUFBQUFFAUFGSgFBQUFIw8FCgUAAABAAAAAAFAAVQAJwAAExUjFSMVIxUjFSMVIxUzFTMVMzUzNTM1MzUzFTMVMzUzNTM1IzUjNXgUFBQUFBQUFDwUFBQoFDwUFBQUAVQUFBQUKBSgFBQUFGQoFBQUFHgUFAABAAAAAAFAAfQAPwAAExUjFSMVIxUjFSMVMxUzFTMVMxUjFSMVIxUzFTMVMzUzNTM1MzUzNTM1IzUjNSM1MzUzFTM1MzUzNSM1IzUjNXgoFBQUFBQUKFBQFBQUFIwUFBQUFBQUjBQUUBQUFBQoAfQUFBQoFKAUFBQUFBQ8FBQUFCgUFIwUFBQoFBQUPBQUFAABAAAAAAFUAggAKwAAExUjFSMVIxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUzNSM1IzUjNSM1IzWMFBQ8FBQUFDwUFDwUFDwUFBQUPBQUAggUFGQUFDwUFMgUFBQUyBQUPBQUZBQUAAEAAAAAAWgBaAAvAAABFSMVIxUjFSM1IzUjNSM1IxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUzNSM1IzUBBBQUFCgUFBQ8FBQUFBQUFKAUFBQUFBQUAWgUFIwoFIwUFBQUyBQUFBQUFBQoFBTIFBQAAAEAAAAAAeABfABJAAATFSMVIxUzFTMVMxUzFTMVMxUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUjNSM1IxUjFSMVIxUjFSMVIxUjFSMVIzUjNSM1IzUjNSgUFBQUFBQUFGQoKBQUFBQUFBQUFBQUPBQUFBQUFBQUKBQUFBQBfBQUZFAoPBQUFBQUFBQUFBQUFDwUPBQUFBQUFCgUFBQUKFA8FBQAAQAAAAACMAGkAFkAAAEVIxUjFTMVMxUjFSM1IzUjNSM1IxUjFSMVIxUjNSM1MzUzNTM1MzUjNSM1IxUjFSMVIxUjFSMVMxUzFTMVMxUzFTM1MxUzNTM1MzUzNTM1MzUjNSM1IzUjNQGkFBQUFBQUFBQUPBQUFBQoFBQUFBQUUBQUFBQUFBQUFCiMPIwUFBQUFBQUFBQBpBQUUDw8KBQoFBQUFBQoFBQ8FCg8FBQUFCgoKIwUFBQUFBQUFBQUFCi0PBQUFAAAAQAAAAABkAF8AEsAAAEVIxUjFSMVIxUjFSM1IzUjNSMVIxUjFTMVMxUzFTMVIxUjFTMVMxUzNTM1MxUzFTMVMzUzNTM1IzUjNSM1MzUzNTM1MzUzNSM1IzUBLBQUFBQUKBQUUBQUFBQUFBQUFBQ8FDwUFDwUFBQUFBQUFBQUFBQBfBQUFBQUFBQUFBQUPBQUFBQUPBQUFBQUFBQUFDwUFCgUKBQUPBQUAAABAAD/sAF8AXwASwAAARUjFSMVIxUjNSM1IzUjFSMVIxUzFTMVMxUzFSMVIxUjFSMVIxUzFTMVMzUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1IzUjNQEEFBQUKBQUPBQUFBQUFBQUFBQUFBQ8FBQUFBQUFBQUFBQUFBQUFAF8FBQoFCgUFBQUUBQoFBQoFBQUUBQUFBQUFCgUKBQoFCgUFBQ8FBQAAAMAAAAAAZACCAAvADkAQwAAExUjFSMVIxUjFSMVMxUzFTMVMxUzFTMVMzUzNTM1MzUzNTM1MzUjNSM1IzUjNSM1BzMVIxUjFSM1MxczFSMVIzUzNTNkFBQUFBQUFBQUFBSgFBQUFBQUFBQUFCh4PCgUFBQ8FBQoFBQCCBQUFCgUyCg8KBQUFBQUFBQ8UIw8KBQUFIwUFBQUeCgoKBQAAQAAAAABkAIwAEEAABMVIxUjFSMVIxUjFSMVMxUzFTM1MxUjFSMVIxUjFSMVIxUzFTMVITUzNTM1IzUjNSMVIzUzNTM1MzUzNTM1IzUjNfAoKCgUFBQUFDwUFBQUUBQUFBQBQBQUFBQ8KBQUFBQUFBQCMBQUFBQUFDwUFBQoPDw8FBQ8FBQUFFAUFBQUPDw8PHgUFAAAAQAAAAABfAIwAFkAABMVIxUjFSMVIxUjFTMVMxUzNTM1MxUjFSMVIxUjFSMVIxUjFSMVIxUzFTMVMxUzFTMVMxUzNTM1MzUjNSM1IzUjNTM1MzUzNTM1MzUzNTM1MzUjNSM1IzUjNaAoFBQUFBQUUBQUFBQUFBQUKBQUFBQUFDxQeBQUFBQ8UBQUFBQUFBQUFBQUFAIwFBQUFBQ8FBQUFCgUFBQUFBQUFFAUFBQUFBQUFDwUFBQUFBQUFBQoFHgoFBQUAAEAAAAAAWgCHABBAAATFSMVIxUzFTMVMzUzFTMVMxUjFSMVIxUjFTMVMxUzFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUzNSM1IzUjNSM1IzUoFBQUFDwoPBQoPBQUFBRQPCgUFBQUUFAoFBQUFBQUPDwCHBQUUBQUFBQUFBQUFDwUFBQUFBQ8FBQUFBQUtLQUFBQUFAABAAAAAAGkAeAANQAAARUjFSMVIxUjFSM1IzUjNSMVIxUjFSMVIxUzFTMVMxUzFTMVMxUzNTM1MzUzNTM1MzUjNSM1AUAUFBQUPBQUPBQUFBQUFKAUFBQ8FBQUFBQUFAHgFBQoUBR4FBQUFFA8UBQUFGQUFBQUZIxQUBQUAAABAAAAAAFUAggAOwAAExUjFSMVIxUjFTMVMxUzFTMVIxUjFSMVMxUzFTMVMzUzNTM1MzUzNSM1IzUjNSM1MzUzNTM1MzUjNSM1oFAoFBQUFBSMUBQUFBQoUCgUFBQUFBR4KFAUFBQUAggUFBQUUHgUFCgUFDwUFBQUFBQUyBQUFBQUFBQ8FBQAAgAAAAABaAIcAD8ASQAAExUjFSMVIxUjFSMVIxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUjNSM1IzUjNSM1MzUzNTMVMzUzNTM1IzUjNQMzFSMVIzUjNTO0KBQUFBQUFBQUFBQoKIwUFBQUFBQUFGQUFBQ8FBQUFGQUFBQUKAIcFBQUFBQUKCjcKBQUFBQUFBQooBQUFBQUFBQUFBRQFBT+rCgUFBQAAQAAAAABaAHgADsAABMVIxUjFSMVMxUzFTMVIxUjFSMVIxUjFSMVIxUjFTMVMxUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1IzUjNdy0FBQUFKAUFBQUFBQUFBQUUBQUFBQUFBQUFBQUFAHgFBQUPBQUFCgoKBQUFBQ8FBQUFBQoFBQUKDxQZBQUAAMAAAAAAWgCWAA1AD0AQwAAExUjFSMVIxUjFTMVIxUjFSMVMxUzFTMVMxUzNTM1MzUzNTM1IzUzNTM1MzUjNSM1IzUjNSM1BzMVMxUjFSMHMxUjNTN4FBQUFBQUFBQUFCgoZCgUFBQUFBQUFBQUFBRQFBQUFBQUKBQCWBQUFCigKBQUtBQUFBQUFBQotBQUKIwUFBQUFIwUFBS0PCgAAgAAAAABVAIcAEMASwAAExUjFSMVIxUjFSMVMxUzFTMVMxUzFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUjNSM1IzUjNSM1IzUHMxUjNSM1M2QUFBQUFBQUFBQUFBQUFBQUUBQUFBQUFBQUFBQUFBQUFCgoFBQUFAIcFBQUFCiMFCgUFBQUFBQ8FBQUFBQUFBQoKFAoZBQUFBQUFKA8FBQAAAEAAP/sAIwAeAATAAA3FSMVIxUzFTMVMzUzNTM1IzUjNSgUFBQUPBQUFBR4FBQ8FBQUFDwUFAAAAQAA/2AAtACMABsAADcVIxUjFSMVIxUzFTMVMzUzNTM1MzUzNSM1IzVQFBQUFBQUPBQUFBQUFIwUFDxQUBQUFBQoUGQUFAAAAgAAABQAoAIIABcALQAAExUjFSMVMxUzFTMVMzUzNTM1IzUjNSM1AxUjFSMVIxUzFTMVMzUzNTM1IzUjNSgUFBQUFDwUFBQUFCgUFBQUFFAUFBQUAggUFGRkFBQUFIw8FBT+rBQUFDwUFBQUUBQUAAIAAAAUARgCRAArAD8AABMVIxUjFTMVMxUzFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUzNTM1IzUjNSM1AxUjFSMVMxUzFTM1MzUzNSM1IzUoFBQUFGQUUBQUFBQ8PCgUFBQUFBQUtBQUFBQ8FBQUFAJEFBQ8FBQoFBQUUBQUFBQUFBQUtBQUFP5wFBRQFBQUFFAUFAABAAABfACMAjAAEwAAExUjFSMVMxUzFTM1MzUzNSM1IzUoFBQUFDwUFBQUAjAUFGQUFBQUZBQUAAIAAAFoAWgCbAAbADMAAAEVIxUjFSMVIxUzFTMVMzUzNTM1MzUzNSM1IzUFFSMVIxUjFTMVMxUzNTM1MzUzNSM1IzUBBBQUFBQUFDwUFBQUFBT+/BQUFBQUPBQUFBQUAmwUFCgoZBQUFBQoKGQUFBQUFChkFBQUFChkFBQAAAIAAABQAIwBzAATACcAABMVIxUjFTMVMxUzNTM1MzUjNSM1BxUjFSMVMxUzFTM1MzUzNSM1IzUoFBQUFDwUFBQUPBQUFBQ8FBQUFAHMFBQ8FBQUFDwUFPAUFDwUFBQUPBQUAAACAAD/2AC0AcwAEwAvAAATFSMVIxUzFTMVMzUzNTM1IzUjNQMVIxUjFSMVIxUzFTMVMzUzNTM1MzUzNSM1IzVQFBQUFDwUFBQUPBQUFBQUFDwUFBQUFBQBzBQUPBQUFBQ8FBT+/BQUKChQFBQUFBQ8UBQUAAEAAAC0AXwBVAAXAAATFSMVIxUjFTMVMxUzNTM1MzUzNSM1IzXctBQUFBTcUBQUFBQBVBQUFDwUFBQUFDwUFAABAAD/2ADIAkQAIwAAExUjFSMVIxUjFSMRMxUzFTMVMzUzNTM1IzUzNTM1MzUjNSM1ZBQUFBQUFBQUPBQUFBQUFBQUAkQUFDxQPP7AFBQUFBRQyFBQZBQUAAABAAD/xADwAkQAMQAAExUjFSMVMxUzFTMVMxUjFSMVIxUzFTMVMzUzNTM1MzUzNTM1MzUjNSM1IzUjNSM1IzUoFBQUFBQUFBQUFBQ8FBQUFBQUFBQUFBQUAkQUFDwUUBTIPBRkFBQUFDwUPCh4eBRQKBQUAAMAAP/sAeACRABPAFUAXQAAExUjFSMVIxUjFTMVIxUjFSMVIxUjFTMVMxUzFTMVMzUzFTM1MzUzNSM1IzUzNTM1IzUjNSMVIxUjFSM1MzUzNTM1MzUzNSM1IzUjNSM1IzUHMxUzFSMHMxUzFSM1M7QoFBQUFBQUFBQUFBQUFMhQUBQUFBQUFBQUPBQUFBQUFBQUFBQUFChQKBQ8PCgUUBQCRBQUFBSgFBQoFBSgFBQUFBQUFBQ8FBQoUBQUFBQUKBQUFBSMFBQUFBSMFBTcKBQoAAEAAAA8AeABzAAzAAATFSMVIxUjFSMVIxUjFTMVMxUzFTMVMxUzNTM1MzUzFTM1MzUzNSM1IzUjNSM1MzUjNSM13BQUFHgUFBQUeBQUPBQUKGQUFBQUPFAUFBQBzBQUKCgUFDwUFGQUFBQUUBQUFDwUFBQUUBQUAAMAAP/YAfQCHABBAFkAcQAAARUjFSMVIxUjFSMVIxUjFSMVIxUjFSMVIxUjFSMVMxUzFTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUjNSM1BRUjFSMVMxUzFTM1MzUzNTM1IzUjNSM1ExUjFSMVMxUzFTM1MzUzNTM1IzUjNSM1AVQUFBQUFBQUFBQUFBQUFBQUUBQUFBQUFBQUFBQUFBQUFP6YFBQUFFAUFBQUFBTcFBQUFGQUFBQUFBQCHBQUFBQUPCgUPBQoKCgoPBQUFBQ8KCgoFDwUFDwUFFAUFBQUFIwUFBQUKDwoFBT+mBQUeBQUFBQoPBQUFAAAAQAA/7ACvAJsAI0AABMVIxUjFSMVIxUjFSMVIxUjFSMRMxUzFTMVMxUzFTMVMxUzFTMVMzUzNTM1IzUjNSM1IzUjNSM1IzUjNSM1MzUzNTM1MzUzNTMVMxUzFTMVMxUzFSMVIzUjNSM1IzUjNSMVIxUjFSMVMxUzFTMVMxUzFTM1MzUzNTM1MzUjNSM1IzUjNSM1IzUjNSM1IzXcPBQUFBQUFBQUFBQUFCgUPFB4jBQUFBRQeFA8FBQUFBQUFCh4PCgoFBQUKBQUFBSgFBQUFBQoeBTIFBQUFBQUFBQUFCgoUAJsFBQUFBQUFCgo/vw8FBQUFBQUFBQUFDwUFBQUFBQUFKAoKBQUFBQUFBQ8UBRQFBQUFBQUFIwUFBQUFBQUFCjIKCgUFBQUFBQUAAABAAD/xAFoAqgAPQAAARUjFSMVIxUjFSMVIxUjFSMVIxUjFSMVIxUjFTMVMxUzNTM1MzUzNTM1MzUzNTM1MzUzNTM1MzUzNSM1IzUBBBQUFBQUFBQUFBQUFBQUFFAUFBQUFBQUFBQUFBQUFAKoFBQoPDw8KFBQKCgoPDwUFBQUUCgoKFA8PCg8PGQUFAAAAQAA/8QBVAKUADsAABMVIxUjFTMVMxUzFTMVMxUzFTMVMxUzFTMVMxUzFTM1MzUzNSM1IzUjNSM1IzUjNSM1IzUjNSM1IzUjNSgUFBQUFBQUFBQUFBQUFDwUFBQUFBQUFBQUFBQUFAKUFBRkKDwoUDw8KDwoPBQUFBRkKDwoPFA8PDwoKBQUAAEAAAAoAeABzABHAAABFSMVIxUjFSMVIxUjFSMVIxUjFTMVMxUzFTMVMxUzFTMVMxUzFTM1MzUzNSM1IzUjNSM1IzUjNTM1MzUzNTM1MzUzNSM1IzUBVCg8KBQoPCgUFBQUFCgUKDwoPHgUFBQUPDw8FDwoKDwUFBQUAcwUFBQUFBQUFBQ8FBQUFBQUFBQUFBQ8FBQUFBQUFBQUFBQ8FBQAAAEAAAAoAcwBzABHAAATFSMVIxUzFTMVMxUzFTMVMxUjFSMVIxUjFSMVIxUzFTMVMzUzNTM1MzUzNTM1MzUzNTM1MzUzNSM1IzUjNSM1IzUjNSM1IzUoFBQUFDwoPBQoKCgoFBQUFGQoKCgoFCgUFBQUFBQUPCg8KCgBzBQUPBQUFBQUFBQUFBQUPBQUFBQUFBQUFBQUFDwUFBQUFBQUFAADAAD/nAIIApQAYQBnAG0AAAEVIxUjFSMVIxUjFSMVIxUjFSMVMxUzFTMVMxUzFTMVIzUjFSMVIxUzFTMVMxUzFTMVMxUzNTM1MzUzNTM1MzUzNTM1MzUjNSM1IzUjNSM1MzUzNTM1IzUjNSM1IzUjNSM1AzMVIxUjFzMVIxUjARgUFDxQFBQUFBQUFBQoKChQPBQUFBQ8PBQUPBQUeBQUFBQUFBQUFFBQFBQUFCgUFBS0PBQotCgUFAKUFBQ8FBQUFBQoeCgUFBQUFBQUFDwUFBRQFBQUFFAUFBQUFIwUFBQUKBQUPBQUFFAUFP78KBSMFBQAAQAA/9gBVAIwAC0AABMVIxUjFSMRMxUzFTMVMxUzNTM1MzUzNSM1IzUjNSM1MzUzNTM1MzUjNSM1IzU8FBQUFBQUUGQ8FBQUFIwUFHgUFBQUUAIwFBRQ/uiMFBQUFBQUPBQUZKAUFBQ8FBQUAAABAAD/2AF8AjAAMwAAExUjFSMVIxUzFTMVMzUzFSMVIxUjNSMVIxUjFTMVMxUzFTM1MzUzNTM1MzUzESM1IzUjNVAoFBQUFGRkFBQUjBQUFBRQjCgUFBQUFBQoAjAUFBQ8FBQUeLQUFBQUPBQUFBQUFCi0AQQUFBQAAAIAAP/sAoACCABhAGUAAAEVIxUjFSM1IzUjNSMVIxUjFSMVIxUjFTMVMxUzFSMVIxUjFTMVMxUzFTMVMxUzFTM1MzUzNSM1MxUzFTMVMzUzNTM1MzUzNTM1IzUjNSM1IzUzNTM1MzUjNSM1IzUjNSM1AzMVIwGQFBRQFBQ8FBRkFBQUFFBQFBQUFDwUFBQ8FBQUZBQUPBQUZBQUFBQ8KHgUFBQUZBQUyFBQAggUFFA8FBQUFDwUFDwUFBQUFFAUFBQoFBQUFDwUPBQUFBQoFBQ8FBQUKBQUPBQUPBQU/vwUAAAAAA4ArgABAAAAAAABAAoAAAABAAAAAAACAAcACgABAAAAAAADABgAEQABAAAAAAAEABIAKQABAAAAAAAFAAUAOwABAAAAAAAGABIAQAABAAAAAAAIAAsAUgADAAEECQABABQAXQADAAEECQACAA4AcQADAAEECQADADAAfwADAAEECQAEACQArwADAAEECQAFAAoA0wADAAEECQAGACQA3QADAAEECQAIABYBAWF1Z2llcGl4ZWxSZWd1bGFyYXVnaWVwaXhlbC1SZWd1bGFyIDEuMDAwYXVnaWVwaXhlbCBSZWd1bGFyMS4wMDBhdWdpZXBpeGVsLVJlZ3VsYXJBdWdpZSBSdWJlbgBhAHUAZwBpAGUAcABpAHgAZQBsAFIAZQBnAHUAbABhAHIAYQB1AGcAaQBlAHAAaQB4AGUAbAAtAFIAZQBnAHUAbABhAHIAIAAxAC4AMAAwADAAYQB1AGcAaQBlAHAAaQB4AGUAbAAgAFIAZQBnAHUAbABhAHIAMQAuADAAMAAwAGEAdQBnAGkAZQBwAGkAeABlAGwALQBSAGUAZwB1AGwAYQByAEEAdQBnAGkAZQAgAFIAdQBiAGUAbgAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFYAAAADAEQARQBGAEcASABJAEoASwBMAE0ATgBPAFAAUQBSAFMAVABVAFYAVwBYAFkAWgBbAFwAXQECAQMBBAEFAQYBBwEIAQkBCgELAQwBDQEOAQ8BEAERARIBEwEUARUBFgEXARgBGQEaABMAFAAVABYAFwAYABkAGgAbABwAEQAPAAQAIgAKAAUAHQAeABAACwAMAAkADgAIACMAEgA/AB8AIQAHAD4AQAAGBWEuYWx0BWIuYWx0BWMuYWx0BWQuYWx0BWUuYWx0BWYuYWx0BWcuYWx0BWguYWx0BWkuYWx0BWouYWx0BWsuYWx0BWwuYWx0BW0uYWx0BW4uYWx0BW8uYWx0BXAuYWx0BXEuYWx0BXIuYWx0BXMuYWx0BXQuYWx0BXUuYWx0BXYuYWx0BXcuYWx0BXguYWx0BXkuYWx0AAEAAAAKACQAMgACREZMVAAObGF0bgAOAAQAAAAA//8AAQAAAAFyYW5kAAgAAAABAAAAAQAEAAMAAAABAAgAAQDOABkAOAA+AEQASgBQAFYAXABiAGgAbgB0AHoAgACGAIwAkgCYAJ4ApACqALAAtgC8AMIAyAACAAIAHAACAAMAHQACAAQAHgACAAUAHwACAAYAIAACAAcAIQACAAgAIgACAAkAIwACAAoAJAACAAsAJQACAAwAJgACAA0AJwACAA4AKAACAA8AKQACABAAKgACABEAKwACABIALAACABMALQACABQALgACABUALwACABYAMAACABcAMQACABgAMgACABkAMwACABoANAACAAEAAgAaAAAAAA==) format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
 }
-*{box-sizing:border-box}
-html{color-scheme:light}
+:root{
+  --paper:#fbfbfb;
+  --sheet:#fffdfb;
+  --ink:#504b49;
+  --ink-strong:#3c3735;
+  --ink-soft:#655e5b;
+  --coral:#db9591;
+  --peach:#dbaf91;
+  --butter:#dbd991;
+  --mint:#97db91;
+  --sky:#91a4db;
+  --lilac:#b991db;
+  --link:#9c4947;
+  --tagline:#ae5551;
+  --danger:#a13d54;
+  --line:#d9d4d8;
+  --focus:#504b49;
+  --pixel:"augiepixel","Trebuchet MS","Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   margin:0;
   min-height:100vh;
-  padding:18px;
+  position:relative;
+  padding:clamp(20px,3vw,30px) 32px 34px;
   display:flex;
   justify-content:center;
+  align-items:flex-start;
   color:var(--ink);
-  font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font:1rem/1.45 var(--pixel);
+  -webkit-font-smoothing:none;
   overflow-wrap:anywhere;
-  background-color:#e8f0eb;
-  /* Drafting-paper grid: 24 px cells, heavier rule every 5 cells, gold node at each crossing. */
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M12.5 0V120M36.5 0V120M84.5 0V120M108.5 0V120M0 12.5H120M0 36.5H120M0 84.5H120M0 108.5H120' fill='none' stroke='%2314482f' stroke-opacity='.065'/%3E%3Cpath d='M60.5 0V120M0 60.5H120' fill='none' stroke='%2314482f' stroke-opacity='.14'/%3E%3Ccircle cx='60.5' cy='60.5' r='1.6' fill='%23c8922c' fill-opacity='.55'/%3E%3C/svg%3E");
-  background-size:120px 120px;
+  background:var(--paper);
 }
-.wrap{width:min(100%,960px);min-width:0}
-header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 20px;flex-wrap:wrap;margin:2px 0 14px}
-.eyebrow{margin:0;font-size:.8rem;font-weight:650;line-height:1.4;color:#6b5a2a}
-h1{margin:2px 0 0;font:700 clamp(2rem,6vw,2.8rem)/1.05 Georgia,"Times New Roman",serif;font-size:min(2.8rem,max(2rem,6vw),16vw);color:var(--pine-dark)}
-.status{
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(46% 38% at 4% 0%,rgba(219,149,145,.24),rgba(219,149,145,0) 72%),
+    radial-gradient(42% 36% at 96% 2%,rgba(219,175,145,.22),rgba(219,175,145,0) 72%),
+    radial-gradient(38% 36% at 8% 100%,rgba(219,217,145,.20),rgba(219,217,145,0) 72%),
+    radial-gradient(40% 38% at 94% 100%,rgba(151,219,145,.22),rgba(151,219,145,0) 72%),
+    linear-gradient(var(--paper),var(--paper));
+  background-size:180px 180px,auto,auto,auto,auto,auto;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat;
+}
+.wrap{position:relative;width:min(100%,960px);min-width:0}
+.doodle{display:none;position:absolute;z-index:0;pointer-events:none;image-rendering:pixelated}
+@media (min-width:1280px){
+  .doodle{display:block}
+  .d1{left:-112px;top:152px;width:50px;color:var(--coral);transform:rotate(-10deg)}
+  .d2{right:-108px;top:116px;width:56px;color:var(--sky);transform:rotate(8deg)}
+  .d3{left:-94px;bottom:172px;width:40px;color:#d2bd5e;transform:rotate(-12deg)}
+  .d4{right:-88px;bottom:160px;width:42px;color:var(--lilac);transform:rotate(10deg)}
+}
+.masthead{text-align:center;padding-top:2px}
+h1{
   margin:0;
-  padding:8px 14px;
-  border-radius:999px;
-  border:1px solid var(--line);
-  background:var(--paper);
-  color:var(--muted);
-  font-size:.86rem;
-  font-weight:650;
-  white-space:nowrap;
+  font:400 min(4.5rem,12vw,max(2.75rem,7vw))/.92 var(--pixel);
+  color:var(--ink-strong);
+  letter-spacing:.01em;
 }
-.status::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#c8922c;vertical-align:1px}
-.status[data-mode="ok"]{color:#155c3b}
-.status[data-mode="ok"]::before{background:#22a35a;box-shadow:0 0 0 3px rgba(34,163,90,.16)}
-.status[data-mode="offline"]{color:var(--danger);border-color:rgba(154,44,28,.25);background:#fff4ef}
-.status[data-mode="offline"]::before{background:#c8452f;box-shadow:0 0 0 3px rgba(200,69,47,.15)}
-.status[data-mode="busy"]{color:#7a5510}
-.card{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(240px,320px);
-  gap:clamp(18px,4vw,40px);
+.squiggle{display:block;width:224px;max-width:64vw;height:12px;margin:7px auto 5px;overflow:visible}
+.tagline{margin:0;color:var(--tagline);font-size:clamp(1.05rem,1.9vw,1.32rem);line-height:1.25}
+.status{
+  display:inline-flex;
   align-items:center;
-  padding:clamp(16px,3vw,30px);
-  border:1px solid var(--line);
-  border-radius:24px;
-  background:var(--paper);
-  box-shadow:0 20px 55px rgba(15,42,29,.12);
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
+  justify-content:center;
+  gap:9px;
+  max-width:100%;
+  margin:13px 0 0;
+  padding:8px 13px 6px;
+  border:2.5px solid var(--ink);
+  border-radius:4px;
+  background:var(--sheet);
+  color:var(--ink-strong);
+  font-size:1.02rem;
+  line-height:1.15;
+  text-align:left;
+  box-shadow:3px 3px 0 var(--status-shadow,var(--butter));
 }
+.status::before{
+  content:"";
+  flex:none;
+  width:11px;
+  height:11px;
+  border:2px solid var(--ink);
+  background:var(--status-dot,var(--butter));
+}
+.status[data-mode="ok"]{--status-dot:var(--mint);--status-shadow:#a9dca4}
+.status[data-mode="busy"]{--status-dot:var(--butter);--status-shadow:#dcd78f}
+.status[data-mode="offline"]{--status-dot:var(--coral);--status-shadow:#eab5b1}
+
+.console-wrap{position:relative;margin-top:27px;padding-top:22px}
+.tree-badge{
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:22px;
+  box-sizing:content-box;
+  width:45px;
+  height:48px;
+  padding:2px 9px;
+  transform:translate(-50%,-50%) rotate(-2deg);
+  background:var(--paper);
+  pointer-events:none;
+  overflow:visible;
+}
+.console{
+  position:relative;
+  z-index:1;
+  margin:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(290px,340px);
+  gap:clamp(24px,4vw,44px);
+  align-items:center;
+  padding:clamp(22px,2.6vw,28px) clamp(20px,3.2vw,34px);
+  border:3px solid var(--ink);
+  border-radius:6px;
+  background:var(--sheet);
+  box-shadow:
+    4px 4px 0 var(--coral),
+    8px 8px 0 var(--peach),
+    12px 12px 0 var(--butter),
+    16px 16px 0 var(--mint),
+    20px 20px 0 var(--sky),
+    24px 24px 0 var(--lilac);
+}
+
+.stage{position:relative;display:grid;place-items:center;min-width:0}
+.stage-doodle{position:absolute;pointer-events:none}
+.sd1{left:5%;top:15%;width:21px;color:#d2bd5e;transform:rotate(9deg)}
+.sd2{right:4%;top:30%;width:15px;color:var(--coral);transform:rotate(-8deg)}
+.sd3{left:11%;bottom:8%;width:13px;color:var(--sky);transform:rotate(12deg)}
+@media (max-width:900px){.stage-doodle{display:none}}
+
 .tree{
   --led-color:#ffa03c;
   --led-glow:rgba(255,160,60,.72);
   --led-ink:#1a1200;
   position:relative;
-  width:min(100%,340px);
+  width:min(100%,292px);
   aspect-ratio:44/75;
   margin:0 auto;
-  filter:drop-shadow(0 16px 22px rgba(15,42,29,.2));
+  filter:drop-shadow(0 6px 0 rgba(80,75,73,.15));
 }
 .tree svg{display:block;width:100%;height:100%;overflow:visible}
-.board{fill:url(#treeFill);stroke:var(--gold);stroke-width:.45;stroke-linejoin:round}
-.board-line{fill:none;stroke:rgba(216,179,90,.4);stroke-width:.22;stroke-linecap:round}
-.board-chain{fill:none;stroke:var(--gold);stroke-width:.55;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.6 1.6;opacity:.8}
+.board{fill:url(#treeFill);stroke:#e4cb73;stroke-width:.5;stroke-linejoin:round}
+.board-line{fill:none;stroke:rgba(228,203,115,.34);stroke-width:.22;stroke-linecap:round}
+.board-chain{fill:none;stroke:#f0d77d;stroke-width:.56;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.5 1.6;opacity:.95}
+
 .led{
   position:absolute;
-  width:max(clamp(42px,13.5%,48px),1.65em);
+  width:max(clamp(44px,15%,50px),1.2em);
   aspect-ratio:1;
   margin:0;
   padding:0;
   transform:translate(-50%,-50%);
   display:grid;
   place-items:center;
-  border-radius:50%;
-  border:2.5px solid var(--gold);
-  background:#0c2a1c;
-  color:#fff3d6;
-  font:750 .95rem/1 system-ui,sans-serif;
+  border:3px solid #2f2b29;
+  border-radius:5px;
+  background:#4a4442;
+  color:#fff8ee;
+  font:1.15rem/1 var(--pixel);
   cursor:pointer;
   touch-action:manipulation;
-  box-shadow:0 2px 0 rgba(0,0,0,.28), inset 0 0 0 2px rgba(255,255,255,.06);
-  transition:transform .12s ease, background .2s ease, box-shadow .2s ease, color .2s ease, border-color .2s ease;
+  box-shadow:0 3px 0 rgba(47,43,41,.28);
+  transition:transform .1s ease, background-color .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .led::after{
   content:"";
   position:absolute;
   inset:-6px;
-  border-radius:50%;
-  border:2px solid #fff8e7;
-  box-shadow:0 0 0 2px #0b2a1c, inset 0 0 0 2px #0b2a1c;
+  border-radius:7px;
+  border:2.5px solid #fffdf8;
+  box-shadow:0 0 0 2.5px var(--ink);
   opacity:0;
   pointer-events:none;
 }
-.led:focus-visible{outline:none}
+.led:focus-visible{outline:none;z-index:2}
 .led:focus-visible::after{opacity:1}
 @media (hover:hover){
-  .led:not([aria-pressed="true"]):not(:disabled):hover{background:#153e2d;border-color:#f0d48f}
-  .led[aria-pressed="true"]:not(:disabled):hover{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.4), 0 0 28px 11px var(--led-glow)}
+  .led:not([aria-pressed="true"]):not(:disabled):hover{background:#5d5552;border-color:#241f1e}
+  .led[aria-pressed="true"]:not(:disabled):hover{border-color:#fffdf8;box-shadow:0 0 0 3px #fffdf8,0 0 0 6px var(--led-color),0 0 26px 9px var(--led-glow)}
 }
-.led:not(:disabled):active{transform:translate(-50%,-50%) scale(.95)}
+.led:not(:disabled):active{transform:translate(-50%,-50%) scale(.94)}
 .led[aria-pressed="true"]{
   background:var(--led-color);
   color:var(--led-ink);
-  border-color:#fff3c9;
-  box-shadow:0 0 0 4px rgba(255,255,255,.28), 0 0 24px 9px var(--led-glow);
+  border-color:#2f2b29;
+  box-shadow:0 0 0 3px #fffdf8,0 0 0 6px var(--led-color),0 0 22px 7px var(--led-glow);
 }
-.led:disabled{cursor:not-allowed;opacity:.5;box-shadow:none}
-.panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+.led:disabled{cursor:not-allowed;opacity:.52;box-shadow:none}
+
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
 .quick{display:flex;gap:10px;flex-wrap:wrap}
 .btn{
-  flex:1 1 120px;
-  min-height:46px;
-  padding:11px 18px;
-  border-radius:999px;
-  border:1px solid rgba(20,72,47,.22);
-  background:#fff;
-  color:var(--pine-dark);
-  font:650 1rem/1.2 system-ui,sans-serif;
+  flex:1 1 132px;
+  min-height:48px;
+  padding:12px 16px 9px;
+  border:3px solid var(--ink);
+  border-radius:5px;
+  background:var(--sheet);
+  color:var(--ink-strong);
+  font:1.22rem/1.05 var(--pixel);
   cursor:pointer;
-  box-shadow:0 1px 0 rgba(15,42,29,.08);
-  transition:background .15s ease, transform .1s ease, box-shadow .15s ease;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .1s ease, box-shadow .1s ease, background-color .15s ease, color .15s ease;
 }
-.btn:not(:disabled):hover{background:#f4f8f5;box-shadow:0 4px 12px rgba(15,42,29,.1)}
-.btn:not(:disabled):active{transform:translateY(1px)}
-.btn.primary{background:var(--pine);border-color:var(--pine);color:#fff8e7}
-.btn.primary:not(:disabled):hover{background:#195a3b}
-.field{display:grid;gap:7px;margin:0;min-width:0;font-weight:650;color:#173f2c}
-.field-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 12px}
-.field output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fffaf4;box-shadow:0 4px 0 #2f2b29}
+.btn:not(:disabled):hover{background:#f4efec}
+.btn.primary:not(:disabled):hover{background:#403b39}
+.btn:not(:disabled):active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.btn.primary:not(:disabled):active{box-shadow:0 2px 0 #2f2b29}
+
+.field{display:grid;gap:8px;margin:0;min-width:0}
+.field-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.field-label{font-size:1.22rem;line-height:1.05;color:var(--ink-strong)}
+.field output{
+  display:inline-block;
+  padding:3px 8px 1px;
+  border:2px solid var(--ink);
+  border-radius:3px;
+  background:#f5f0ed;
+  color:var(--ink-strong);
+  font:1rem/1.05 var(--pixel);
+  white-space:nowrap;
+}
 input[type="color"]{
   width:100%;
-  height:46px;
-  padding:3px;
-  border:1px solid rgba(20,72,47,.2);
-  border-radius:12px;
-  background:#fff;
+  height:52px;
+  padding:4px;
+  border:3px solid var(--ink);
+  border-radius:5px;
+  background:var(--sheet);
   cursor:pointer;
+  box-shadow:0 3px 0 rgba(80,75,73,.18);
 }
-input[type="range"]{width:100%;height:34px;margin:0;accent-color:#c8922c;cursor:pointer}
-.hint{margin:0;font-size:.9rem;color:var(--muted)}
-.message{min-height:1.35em;margin:0;font-size:.9rem;font-weight:650;color:var(--danger)}
-.help{
-  margin-top:14px;
-  padding:16px 20px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  background:rgba(255,255,255,.55);
+input[type="color"]::-webkit-color-swatch-wrapper{padding:0}
+input[type="color"]::-webkit-color-swatch{border:0;border-radius:2px}
+input[type="color"]::-moz-color-swatch{border:0;border-radius:2px}
+
+input[type="range"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:48px;
+  margin:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  --fill:63%;
 }
-.help h2{margin:0 0 6px;font:650 1.05rem/1.3 Georgia,"Times New Roman",serif;color:var(--pine-dark)}
-.help ol{margin:0;padding-left:22px;color:#3d5c4d}
-.help li+li{margin-top:3px}
-.help a{color:#165c3c;font-weight:650;overflow-wrap:anywhere}
-footer{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:14px 4px 0;font-size:.8rem;color:#3f5a4d}
+input[type="range"]::-webkit-slider-runnable-track{
+  height:16px;
+  border:3px solid var(--ink);
+  border-radius:4px;
+  background:linear-gradient(90deg,#c58a70 0 var(--fill),#ece7e3 var(--fill) 100%);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:28px;
+  height:28px;
+  margin-top:-6px;
+  background:var(--ink);
+  border:3px solid var(--sheet);
+  border-radius:4px;
+  box-shadow:0 0 0 2.5px var(--ink),2px 2px 0 2.5px rgba(80,75,73,.22);
+  cursor:grab;
+}
+input[type="range"]::-moz-range-track{
+  height:16px;
+  border:3px solid var(--ink);
+  border-radius:4px;
+  background:#ece7e3;
+}
+input[type="range"]::-moz-range-progress{
+  height:10px;
+  border-radius:1px;
+  background:#c58a70;
+}
+input[type="range"]::-moz-range-thumb{
+  width:28px;
+  height:28px;
+  background:var(--ink);
+  border:3px solid var(--sheet);
+  border-radius:4px;
+  box-shadow:0 0 0 2.5px var(--ink);
+  cursor:grab;
+}
+input[type="range"]:disabled::-webkit-slider-thumb,
+input[type="range"]:disabled::-moz-range-thumb{cursor:not-allowed}
+
+.hint{margin:0;font-size:1.06rem;line-height:1.45;color:var(--ink-soft)}
+.message{min-height:1.3em;margin:-8px 0 0;font-size:1rem;line-height:1.3;color:var(--danger)}
+
+.help{margin:46px auto 0;max-width:720px;text-align:center}
+.help h2{
+  display:inline-block;
+  max-width:100%;
+  margin:0;
+  padding:9px 17px 5px;
+  border:3px solid var(--ink);
+  border-radius:4px;
+  background:var(--sheet);
+  color:var(--ink-strong);
+  font:400 clamp(1.45rem,2.8vw,1.85rem)/1.05 var(--pixel);
+  box-shadow:4px 4px 0 var(--peach);
+  transform:rotate(-1deg);
+}
+.help-list{
+  list-style:none;
+  counter-reset:step;
+  max-width:640px;
+  margin:24px auto 0;
+  padding:0;
+  display:grid;
+  gap:15px;
+  text-align:left;
+}
+.help-list li{
+  position:relative;
+  padding-left:2.55em;
+  font-size:1.1rem;
+  line-height:1.45;
+  color:var(--ink-soft);
+  counter-increment:step;
+}
+.help-list li::before{
+  content:counter(step) ".";
+  position:absolute;
+  left:0;
+  top:-.12em;
+  font-family:var(--pixel);
+  font-size:1.55em;
+  line-height:1;
+  color:var(--step-color);
+}
+.help-list li:nth-child(1){--step-color:#ae5551}
+.help-list li:nth-child(2){--step-color:#9e6230}
+.help-list li:nth-child(3){--step-color:#4b7d4f}
+.help-list strong{font-weight:400;color:var(--ink-strong)}
+.help a{
+  color:var(--link);
+  font-weight:400;
+  text-decoration:underline;
+  text-decoration-thickness:2px;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+.help a:hover{color:#7c3836}
+
+footer{
+  max-width:760px;
+  margin:30px auto 0;
+  padding-top:15px;
+  border-top:2px dashed var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 20px;
+  font-size:.9rem;
+  line-height:1.35;
+  color:var(--ink-soft);
+}
+
 button,input{font-family:inherit}
-button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
+button:disabled,input:disabled{cursor:not-allowed;opacity:.52;box-shadow:none}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.led:focus-visible{outline:none}
 [hidden]{display:none!important}
-@media (max-width:720px){
-  body{padding:14px}
-  .card{grid-template-columns:1fr}
-  .tree{width:min(100%,300px)}
-  .status{white-space:normal}
+
+@media (max-width:760px){
+  body{padding:18px 18px 28px}
+  .console-wrap{margin-top:23px;padding-top:18px}
+  .tree-badge{top:18px;width:30px;height:32px;padding:2px 7px}
+  .console{
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+    padding:22px 20px 24px;
+    box-shadow:3px 3px 0 var(--coral),6px 6px 0 var(--butter),9px 9px 0 var(--mint),12px 12px 0 var(--sky);
+  }
+  .help{margin-top:38px}
+  footer{justify-content:center;text-align:center}
+}
+@media (max-width:420px){
+  .tagline{font-size:1rem}
+  .field-head{gap:5px 8px}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none!important}
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .btn:not(:disabled):hover,.btn:not(:disabled):active{transform:none}
+  .led:not(:disabled):active{transform:translate(-50%,-50%)}
 }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <header>
-    <div>
-      <p class="eyebrow">Router-free ornament</p>
-      <h1>LinkyTree</h1>
-    </div>
-    <p id="status" class="status" role="status" aria-live="polite" data-mode="busy">Connecting…</p>
+
+  <svg class="doodle d1" viewBox="0 0 8 12" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M2 1h4v2H2zM1 2h2v10H1zM5 2h2v4H5z"/>
+    <path fill="#fbfbfb" d="M2 1h1v2H2zM4 1h1v2H4zM1 4h2v1H1zM1 7h2v1H1zM1 10h2v1H1zM5 3h2v1H5z"/>
+  </svg>
+  <svg class="doodle d2" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" shape-rendering="crispEdges" d="M12 2v20M3 7l18 10M21 7L3 17"/>
+  </svg>
+  <svg class="doodle d3" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M10 0h4v10h10v4H14v10h-4V14H0v-4h10z"/>
+  </svg>
+  <svg class="doodle d4" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M3 1h2v2H3zM7 1h2v2H7zM1 3h10v3H1zM2 6h8v2H2zM3 8h6v2H3zM5 10h2v1H5z"/>
+  </svg>
+
+  <header class="masthead">
+    <h1>LinkyTree</h1>
+    <svg class="squiggle" viewBox="0 0 240 10" aria-hidden="true" focusable="false">
+      <g fill="none" stroke-width="4" stroke-linecap="round">
+        <path d="M5 6q8.75-7 17.5 0t17.5 0" stroke="#db9591"/>
+        <path d="M44 6q8.75-7 17.5 0t17.5 0" stroke="#dbaf91"/>
+        <path d="M83 6q8.75-7 17.5 0t17.5 0" stroke="#d2bd5e"/>
+        <path d="M122 6q8.75-7 17.5 0t17.5 0" stroke="#97db91"/>
+        <path d="M161 6q8.75-7 17.5 0t17.5 0" stroke="#91a4db"/>
+        <path d="M200 6q8.75-7 17.5 0t17.5 0" stroke="#b991db"/>
+      </g>
+    </svg>
+    <p class="tagline">a router-free christmas ornament</p>
+    <p id="status" class="status" role="status" aria-live="polite" data-mode="busy">connecting...</p>
   </header>
 
-  <section class="card" id="card" aria-busy="false">
-    <div id="tree" class="tree" role="group" aria-label="Christmas tree lights D1 to D7">
-      <!-- Board outline taken from linkytree.kicad_pcb Edge.Cuts (mm). -->
-      <svg viewBox="228 42 44 75" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="treeFill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1b5b3c"/>
-            <stop offset="1" stop-color="#0c2a1c"/>
-          </linearGradient>
-        </defs>
-        <polygon class="board" points="250,43.91 270.22,64.5 262,64.5 270.22,77.61 262.81,77.61 270.22,91.09 259.5,90.5 259.5,115 240.5,115 240.5,90.5 229.78,91.09 237.19,77.61 229.78,77.61 238,64.5 229.78,64.5"/>
-        <!-- Data chain D1 -> D2 -> ... -> D7 through the measured LED centres. -->
-        <path class="board-chain" d="M237 87.5L237.5 74.5L238.5 61.5L249.9 50L261 61L262 74L263.1 87.15"/>
-        <path class="board-line" d="M250 43.91V115M240.5 90.5H259.5"/>
-      </svg>
-      <!-- D1..D7 buttons are positioned by the script from PCB coordinates. -->
-    </div>
+  <div class="console-wrap">
 
-    <div class="panel">
-      <div class="quick">
-        <button type="button" id="allOn" class="btn primary">All on</button>
-        <button type="button" id="allOff" class="btn">All off</button>
+    <svg class="tree-badge" viewBox="0 0 17 17" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+      <path fill="#504b49" d="M7 0h3v3H7zM6 3h5v1H6zM5 4h7v1H5zM4 5h9v1H4zM5 6h7v1H5zM4 7h9v1H4zM3 8h11v1H3zM2 9h13v1H2zM3 10h11v1H3zM2 11h13v1H2zM1 12h15v1H1zM0 13h17v1H0zM6 14h5v3H6z"/>
+      <path fill="#e3c25a" d="M8 1h1v1H8zM7 1h3v1H7zM8 2h1v1H8z"/>
+      <path fill="#97db91" d="M7 3h3v1H7zM6 4h5v1H6zM5 5h7v1H5zM6 6h5v1H6zM5 7h7v1H5zM4 8h9v1H4zM3 9h11v1H3zM4 10h9v1H4zM3 11h11v1H3zM2 12h13v1H2zM1 13h15v1H1z"/>
+      <path fill="#dbaf91" d="M7 14h3v3H7z"/>
+      <path fill="#db9591" d="M8 5h1v1H8zM5 9h1v1H5zM11 12h1v1H11z"/>
+      <path fill="#dbd991" d="M10 4h1v1h-1zM8 8h1v1H8zM6 12h1v1H6z"/>
+      <path fill="#91a4db" d="M11 8h1v1h-1zM3 11h1v1H3zM9 10h1v1H9z"/>
+      <path fill="#b991db" d="M6 7h1v1H6zM12 12h1v1h-1z"/>
+    </svg>
+
+    <section class="console" id="card" aria-busy="false">
+      <div class="stage">
+        <svg class="stage-doodle sd1" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 0h1v3h3v1H5v3H4V4H1V3h3z"/></svg>
+        <svg class="stage-doodle sd2" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 0h1v3h3v1H5v3H4V4H1V3h3z"/></svg>
+        <svg class="stage-doodle sd3" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 0h1v3h3v1H5v3H4V4H1V3h3z"/></svg>
+
+        <div id="tree" class="tree" role="group" aria-label="Christmas tree lights D1 to D7">
+
+          <svg viewBox="228 42 44 75" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="treeFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3b7b58"/>
+                <stop offset="1" stop-color="#1f4b37"/>
+              </linearGradient>
+            </defs>
+            <polygon class="board" points="250,43.91 270.22,64.5 262,64.5 270.22,77.61 262.81,77.61 270.22,91.09 259.5,90.5 259.5,115 240.5,115 240.5,90.5 229.78,91.09 237.19,77.61 229.78,77.61 238,64.5 229.78,64.5"/>
+
+            <path class="board-chain" d="M237 87.5L237.5 74.5L238.5 61.5L249.9 50L261 61L262 74L263.1 87.15"/>
+            <path class="board-line" d="M250 43.91V115M240.5 90.5H259.5"/>
+          </svg>
+
+        </div>
       </div>
 
-      <label class="field" for="color">
-        <span class="field-head"><span>Colour</span><output id="colorOut" for="color">–</output></span>
-        <input id="color" type="color" value="#ffa03c" autocomplete="off">
-      </label>
+      <div class="panel">
+        <div class="quick">
+          <button type="button" id="allOn" class="btn primary">all on</button>
+          <button type="button" id="allOff" class="btn">all off</button>
+        </div>
 
-      <label class="field" for="brightness">
-        <span class="field-head"><span>Brightness</span><output id="brightnessOut" for="brightness">–</output></span>
-        <input id="brightness" type="range" min="0" max="96" step="1" value="60" autocomplete="off">
-      </label>
+        <label class="field" for="color">
+          <span class="field-head"><span class="field-label">colour</span><output id="colorOut" for="color">--</output></span>
+          <input id="color" type="color" value="#ffa03c" autocomplete="off">
+        </label>
 
-      <p class="hint">Tap a numbered light to toggle D1–D7. The chain climbs the left branch to D4 at the top, then descends the right. Changes sync to every connected phone or laptop within a second.</p>
-      <p id="message" class="message" role="alert"></p>
-      <noscript><p class="message">This page needs JavaScript to control the tree.</p></noscript>
-    </div>
-  </section>
+        <label class="field" for="brightness">
+          <span class="field-head"><span class="field-label">brightness</span><output id="brightnessOut" for="brightness">--</output></span>
+          <input id="brightness" type="range" min="0" max="96" step="1" value="60" autocomplete="off">
+        </label>
+
+        <p class="hint">tap a numbered light to toggle D1-D7. the chain climbs the left branch to D4 at the top, then descends the right. changes sync to every connected phone or laptop within a second.</p>
+        <p id="message" class="message" role="alert"></p>
+        <noscript><p class="message">this page needs JavaScript to control the tree.</p></noscript>
+      </div>
+    </section>
+  </div>
 
   <section class="help" aria-label="Connect another device">
-    <h2>Connect another device</h2>
-    <ol>
-      <li>Join Wi-Fi <strong id="ssidName">LinkyTree</strong>. The default password is in the project README.</li>
-      <li>Open <a id="portalUrl" href="http://192.168.4.1/">http://192.168.4.1</a>. If a sign-in page does not appear automatically, type the address.</li>
-      <li>Use the same page on any phone or laptop; every open page refreshes automatically.</li>
+    <h2>connect another device</h2>
+    <ol class="help-list">
+      <li>join Wi-Fi <strong id="ssidName">LinkyTree</strong>. the default password is in the project README.</li>
+      <li>open <a id="portalUrl" href="http://192.168.4.1/">http://192.168.4.1</a>. if a sign-in page does not appear automatically, type the address.</li>
+      <li>use the same page on any phone or laptop. every open page refreshes automatically.</li>
     </ol>
   </section>
 
   <footer>
-    <span>ESP32-C3 SuperMini · 7 × SK6812MINI-E on GPIO0</span>
-    <span id="fwVersion">Offline firmware</span>
+    <span>ESP32-C3 SuperMini + 7 SK6812MINI-E on GPIO0</span>
+    <span id="fwVersion">firmware not synced</span>
   </footer>
 </main>
 
@@ -255,17 +532,15 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
 (() => {
   "use strict";
 
-  // Geometry read directly from linkytree.kicad_pcb (footprint origins, mm).
-  // To re-fit a different board outline, edit BOARD and LED_POS only.
-  const BOARD = { x: 228, y: 42, w: 44, h: 75 }; // SVG viewBox in mm
+  const BOARD = { x: 228, y: 42, w: 44, h: 75 };
   const LED_POS = [
-    [237.0, 87.5],    // D1 - left branch, bottom
-    [237.5, 74.5],    // D2 - left branch, middle
-    [238.5, 61.5],    // D3 - left branch, top
-    [249.9, 50.0],    // D4 - top tip
-    [261.0, 61.0],    // D5 - right branch, top
-    [262.0, 74.0],    // D6 - right branch, middle
-    [263.1, 87.147]   // D7 - right branch, bottom
+    [237.0, 87.5],
+    [237.5, 74.5],
+    [238.5, 61.5],
+    [249.9, 50.0],
+    [261.0, 61.0],
+    [262.0, 74.0],
+    [263.1, 87.147]
   ];
   const KEYS = LED_POS.map((_, i) => "d" + (i + 1));
   const DEFAULT_COLOR = "#FFA03C";
@@ -283,8 +558,8 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
   const allOnEl = $("allOn");
   const allOffEl = $("allOff");
 
-  let state = null;          // { leds:{d1..d7}, brightness, color }
-  let rev = null;            // server revision (informational)
+  let state = null;
+  let rev = null;
   let maxBrightness = 96;
   let online = false;
   let pendingWrites = 0;
@@ -295,7 +570,6 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
   let messageTimer = 0;
   let ready;
 
-  // ---------- Buttons built from PCB coordinates ----------
   const buttons = LED_POS.map(([x, y], i) => {
     const key = KEYS[i];
     const b = document.createElement("button");
@@ -303,7 +577,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     b.className = "led";
     b.textContent = String(i + 1);
     b.dataset.key = key;
-    b.title = "D" + (i + 1) + " — toggle";
+    b.title = "D" + (i + 1) + " - toggle light";
     b.setAttribute("aria-label", "D" + (i + 1) + ", toggle light");
     b.setAttribute("aria-pressed", "false");
     b.style.left = (((x - BOARD.x) / BOARD.w) * 100).toFixed(3) + "%";
@@ -316,7 +590,6 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     return b;
   });
 
-  // ---------- Small helpers ----------
   function hexToRgb(hex) {
     const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
     if (!m) return null;
@@ -334,7 +607,6 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     for (const el of [allOnEl, allOffEl, colorEl, brightEl, ...buttons]) el.disabled = !value;
   }
 
-  // Black or white ink, whichever has more WCAG contrast against the LED colour.
   function contrastInk(rgb) {
     const channel = (v) => {
       v /= 255;
@@ -352,6 +624,13 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     if (updateOutput !== false) setText(colorOut, String(hex || DEFAULT_COLOR).toUpperCase());
   }
 
+  function paintBrightness(value) {
+    const max = Number(brightEl.max) || maxBrightness;
+    const v = Number(value);
+    const pct = Number.isFinite(v) && max > 0 ? Math.max(0, Math.min(max, v)) / max * 100 : 0;
+    brightEl.style.setProperty("--fill", pct.toFixed(2) + "%");
+  }
+
   function normalizeTree(t) {
     const leds = {};
     for (const key of KEYS) leds[key] = !!(t && t.leds && t.leds[key]);
@@ -366,18 +645,18 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
 
   function setStatus(text, mode) {
     setText(statusEl, text);
-    statusEl.dataset.mode = mode;
+    if (statusEl.dataset.mode !== mode) statusEl.dataset.mode = mode;
   }
 
   function setOnline(value) {
     online = value;
-    if (value) setStatus("Connected · synced", "ok");
-    else setStatus("Offline · retrying…", "offline");
+    if (value) setStatus("connected - synced", "ok");
+    else setStatus("offline - retrying...", "offline");
   }
 
   function setBusy(value) {
     cardEl.setAttribute("aria-busy", value ? "true" : "false");
-    if (value && online) setStatus("Saving…", "busy");
+    if (value && online) setStatus("saving...", "busy");
   }
 
   function flashMessage(text) {
@@ -391,6 +670,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     if (Number.isFinite(dev.maxBrightness) && dev.maxBrightness >= 0) {
       maxBrightness = Math.max(0, Math.round(dev.maxBrightness));
       brightEl.max = String(maxBrightness);
+      paintBrightness(Number(brightEl.value));
     }
     if (typeof dev.apSsid === "string" && dev.apSsid) setText($("ssidName"), dev.apSsid);
     if (typeof dev.apIp === "string" && dev.apIp) {
@@ -398,7 +678,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
       setText($("portalUrl"), url);
       if ($("portalUrl").href !== url + "/") $("portalUrl").href = "http://" + dev.apIp + "/";
     }
-    if (typeof dev.firmware === "string" && dev.firmware) setText($("fwVersion"), "Firmware " + dev.firmware);
+    if (typeof dev.firmware === "string" && dev.firmware) setText($("fwVersion"), "firmware " + dev.firmware);
   }
 
   function paintButtons() {
@@ -409,7 +689,6 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     }
   }
 
-  // forceControls=true also reseeds the colour/brightness inputs (used after our own save).
   function applyState(data, forceControls) {
     if (!data || !data.tree) return;
     updateDeviceMeta(data.device || {});
@@ -421,6 +700,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
 
     if (forceControls || document.activeElement !== brightEl) {
       brightEl.value = String(state.brightness);
+      paintBrightness(state.brightness);
     }
     setText(brightOut, state.brightness + " / " + maxBrightness);
 
@@ -430,7 +710,6 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     }
   }
 
-  // ---------- HTTP ----------
   async function request(method, body) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
@@ -443,7 +722,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
         signal: controller.signal
       });
       let data = null;
-      try { data = await res.json(); } catch (_) { /* non-JSON error page */ }
+      try { data = await res.json(); } catch (_) {  }
       return { ok: res.ok, status: res.status, data };
     } finally {
       clearTimeout(timer);
@@ -451,12 +730,11 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
   }
 
   function errorText(err) {
-    if (err && err.name === "AbortError") return "The tree did not respond. Will resync.";
-    if (err instanceof TypeError) return "Lost connection to the tree. Will resync.";
-    return (err && err.message) || "Could not save. Will resync.";
+    if (err && err.name === "AbortError") return "the tree did not respond. will resync.";
+    if (err instanceof TypeError) return "lost connection to the tree. will resync.";
+    return (err && err.message) || "could not save. will resync.";
   }
 
-  // Serialised PATCH queue. UI updates immediately; the last response re-seeds all controls.
   function queueTreeUpdate(update) {
     if (!state) return;
 
@@ -469,6 +747,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     paintButtons();
     if (typeof update.color === "string") applyColorVars(state.color);
     setText(brightOut, state.brightness + " / " + maxBrightness);
+    paintBrightness(state.brightness);
 
     pendingWrites++;
     setBusy(true);
@@ -478,7 +757,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
       try {
         const res = await request("PATCH", { tree: update });
         if (!res.ok || !res.data || !res.data.tree) {
-          throw new Error((res.data && res.data.error) || ("Save failed (HTTP " + res.status + ")"));
+          throw new Error((res.data && res.data.error) || ("save failed (HTTP " + res.status + ")"));
         }
         if (pendingWrites === 1) {
           applyState(res.data, true);
@@ -507,7 +786,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     polling = true;
     try {
       const res = await request("GET");
-      if (!res.ok || !res.data || !res.data.tree) throw new Error("Bad state response");
+      if (!res.ok || !res.data || !res.data.tree) throw new Error("bad state response");
       if (pendingWrites === 0) {
         applyState(res.data, false);
         setOnline(true);
@@ -519,14 +798,12 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     }
   }
 
-  // Pause background polling briefly while a slider or colour picker is being used.
   function holdPolling() {
     holdUntil = Date.now() + 900;
     clearTimeout(holdTimer);
     holdTimer = setTimeout(() => { holdUntil = 0; poll(false); }, 950);
   }
 
-  // ---------- Controls ----------
   allOnEl.addEventListener("click", () => {
     const leds = {};
     for (const key of KEYS) leds[key] = true;
@@ -549,6 +826,7 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
 
   brightEl.addEventListener("input", () => {
     holdPolling();
+    paintBrightness(brightEl.value);
     setText(brightOut, brightEl.value + " / " + maxBrightness);
   });
   brightEl.addEventListener("change", () => {
@@ -562,12 +840,12 @@ button:disabled,input:disabled{cursor:not-allowed;opacity:.5}
     el.addEventListener("blur", () => poll(true));
   }
 
-  // ---------- Boot ----------
   updateDeviceMeta({ apSsid: "LinkyTree", apIp: "192.168.4.1", maxBrightness: maxBrightness });
   brightEl.max = String(maxBrightness);
+  paintBrightness(Number(brightEl.value));
   applyColorVars(DEFAULT_COLOR, false);
   setReady(false);
-  setStatus("Connecting…", "busy");
+  setStatus("connecting...", "busy");
 
   poll(true);
   setInterval(() => poll(false), POLL_MS);
